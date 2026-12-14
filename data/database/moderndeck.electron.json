@@ -1,0 +1,19 @@
+{
+    "name": "ModernDeck",
+    "app_path": [
+        "/opt/moderndeck/",
+        "/var/lib/flatpak/app/com.dangeredwolf.ModernDeck/"
+    ],
+    "icons_path": [
+        "/opt/moderndeck/resources/",
+        "/var/lib/flatpak/app/com.dangeredwolf.ModernDeck/current/active/files/bin/resources/"
+    ],
+    "binary": "app.asar",
+    "script": "electron",
+    "icons": {
+        "tray": {
+            "original": "common/resources/img/app/Tray.png",
+            "theme": "moderndeck-tray"
+        }
+    }
+}

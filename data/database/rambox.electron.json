@@ -2,38 +2,40 @@
     "name": "Rambox",
     "app_path": [
         "/opt/rambox/",
-        "/opt/Rambox/"
+        "/opt/Rambox/",
+        "/usr/lib/rambox"
     ],
     "icons_path": [
         "/opt/rambox/resources/",
-        "/opt/Rambox/resources/"
+        "/opt/Rambox/resources/",
+        "/usr/lib/rambox/resources/"
     ],
     "binary": "app.asar",
     "script": "electron",
     "icons": {
         "tray": {
-            "original": "resources/IconTray.png",
+            "original": "tray/active.png",
             "theme": "rambox-indicator"
         },
         "tray@2x": {
-            "original": "resources/IconTray@2x.png",
+            "original": "tray/active@2x.png",
             "theme": "rambox-indicator"
         },
-        "tray@4x": {
-            "original": "resources/IconTray@4x.png",
-            "theme": "rambox-indicator"
-        },
-        "trayUnread": {
-            "original": "resources/IconTrayUnread.png",
+        "unread": {
+            "original": "tray/unread.png",
             "theme": "rambox-notification"
         },
-        "trayUnread@2x": {
-            "original": "resources/IconTrayUnread@2x.png",
+        "unread@2x": {
+            "original": "tray/unread@2x.png",
             "theme": "rambox-notification"
         },
-        "trayUnread@4x": {
-            "original": "resources/IconTrayUnread@4x.png",
-            "theme": "rambox-notification"
+        "inactive": {
+            "original": "tray/inactive.png",
+            "theme": "rambox-inactive"
+        },
+        "inactive@2x": {
+            "original": "tray/inactive@2x.png",
+            "theme": "rambox-inactive"
         }
     }
 }

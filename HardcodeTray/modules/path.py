@@ -37,8 +37,8 @@ class Path:
         "{userhome}": USERHOME,
         "{size}": 22,
         "{arch}": ARCH,
-        "{dropbox}": "dropbox_callback",
-        "{hangouts}": "hangouts_callback"
+        "{discord}": "discord_callback",
+        "{dropbox}": "dropbox_callback"
     }
 
     def __init__(self, absolute_path, parser, path_key):

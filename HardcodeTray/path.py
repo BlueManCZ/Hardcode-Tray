@@ -22,6 +22,18 @@ along with Hardcode-Tray. If not, see <http://www.gnu.org/licenses/>.
 from os import path
 
 
+def discord_callback(directory):
+    """
+    Correct the hardcoded discord directory.
+
+    Args:
+        directory(str): the default discord config directory
+    """
+    if path.isdir(directory):
+        return path.isdir(path.join(directory, 'modules/discord_desktop_core'))
+    return False
+
+
 def dropbox_callback(directory):
     """
     Correct the hardcoded dropbox directory.
@@ -31,15 +43,5 @@ def dropbox_callback(directory):
     """
     if path.isdir(directory):
         sub_dir = directory.split(path.sep)
-        return len(sub_dir) > 1 and sub_dir[4].lower().startswith("dropbox-")
+        return len(sub_dir) > 1 and sub_dir[-2].lower().startswith("dropbox-")
     return False
-
-
-def hangouts_callback(directory):
-    """
-    Correct the hardcoded hangouts directory.
-
-    Args:
-        directory(str): the default hangouts directory
-    """
-    return path.isdir(directory)

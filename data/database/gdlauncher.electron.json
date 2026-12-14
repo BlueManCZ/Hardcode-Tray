@@ -1,0 +1,27 @@
+{
+    "name": "GDLauncher",
+    "app_path": [
+        "/opt/GDLauncher/",
+        "/opt/gdlauncher/",
+        "/opt/gdlauncher-appimage/",
+        "/opt/gdlauncher-bin/",
+        "/usr/lib/gdlauncher/",
+        "/var/lib/flatpak/app/io.gdevs.GDLauncher"
+    ],
+    "icons_path": [
+        "/opt/GDLauncher/resources/",
+        "/opt/gdlauncher/resources/",
+        "/opt/gdlauncher-appimage/resources/",
+        "/opt/gdlauncher-bin/resources/",
+        "/usr/lib/gdlauncher/resources/",
+        "/var/lib/flatpak/app/io.gdevs.GDLauncher/current/active/files/bin/gdlauncher/resources/"
+    ],
+    "binary": "app.asar",
+    "script": "electron",
+    "icons": {
+        "tray": {
+            "original": "build/logo_32x32.png",
+            "theme": "gdlauncher-tray"
+        }
+    }
+}

@@ -4,13 +4,15 @@
         "/usr/lib/chromium-browser/",
         "/usr/lib64/chromium-browser/",
         "/usr/lib/chromium-dev/",
-        "/usr/lib/chromium/"
+        "/usr/lib/chromium/",
+        "/var/lib/flatpak/app/org.chromium.Chromium/"
     ],
     "icons_path": [
         "/usr/lib/chromium-browser/",
         "/usr/lib64/chromium-browser/",
         "/usr/lib/chromium-dev/",
-        "/usr/lib/chromium/"
+        "/usr/lib/chromium/",
+        "/var/lib/flatpak/app/org.chromium.Chromium/current/active/files/chromium/"
     ],
     "script": "pak",
     "binary": "resources.pak",
@@ -41,6 +43,18 @@
         },
         "tray-80": {
             "original": "9151",
+            "theme": "google-chrome-tray"
+        },
+        "tray-93": {
+            "original": "11151",
+            "theme": "google-chrome-tray"
+        },
+        "tray-105": {
+            "original": "12151",
+            "theme": "google-chrome-tray"
+        },
+        "tray-106": {
+            "original": "13151",
             "theme": "google-chrome-tray"
         }
     }

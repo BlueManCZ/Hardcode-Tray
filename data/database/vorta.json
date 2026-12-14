@@ -1,0 +1,21 @@
+{
+    "name": "Vorta",
+    "app_path": [
+        "/usr/lib/python3/dist-packages/vorta/",
+        "/var/lib/flatpak/app/com.borgbase.Vorta/"
+    ],
+    "icons_path": [
+        "/usr/lib/python3/dist-packages/vorta/assets/icons/",
+        "/var/lib/flatpak/app/com.borgbase.Vorta/current/active/files/lib/python3.7/site-packages/vorta/assets/icons/"
+    ],
+    "icons": {
+        "tray": {
+            "original": "hdd-o.png",
+            "theme": "vorta-tray"
+        },
+        "tray-active": {
+            "original": "hdd-o-active.png",
+            "theme": "vorta-tray-active"
+        }
+    }
+}

@@ -2,11 +2,13 @@
     "name": "Motrix",
     "app_path": [
         "/opt/Motrix/",
-        "/opt/motrix/"
+        "/opt/motrix/",
+        "/var/lib/flatpak/app/net.agalwood.Motrix"
     ],
     "icons_path": [
         "/opt/Motrix/resources/",
-        "/opt/motrix/resources/"
+        "/opt/motrix/resources/",
+        "/var/lib/flatpak/app/net.agalwood.Motrix/current/active/files/motrix/resources/"
     ],
     "binary": "app.asar",
     "script": "electron",
@@ -15,8 +17,24 @@
             "original": "dist/electron/static/mo-tray-colorful-normal.png",
             "theme": "motrix-tray"
         },
+        "tray@1x": {
+            "original": "dist/electron/static/mo-tray-dark-normal@1x.png",
+            "theme": "motrix-tray"
+        },
+        "tray@2x": {
+            "original": "dist/electron/static/mo-tray-dark-normal@2x.png",
+            "theme": "motrix-tray"
+        },
         "tray-active": {
             "original": "dist/electron/static/mo-tray-colorful-active.png",
+            "theme": "motrix-tray-active"
+        },
+        "tray-active@1x": {
+            "original": "dist/electron/static/mo-tray-dark-active@1x.png",
+            "theme": "motrix-tray-active"
+        },
+        "tray-active@2x": {
+            "original": "dist/electron/static/mo-tray-dark-active@2x.png",
             "theme": "motrix-tray-active"
         }
     }

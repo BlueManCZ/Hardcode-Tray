@@ -1,0 +1,17 @@
+{
+    "name": "DeltaChat",
+    "app_path": [
+        "/opt/DeltaChat/",
+        "/var/lib/flatpak/app/chat.delta.desktop/"
+    ],
+    "icons_path": [
+        "/opt/DeltaChat/electron_app/images/",
+        "/var/lib/flatpak/app/chat.delta.desktop/current/active/files/delta/resources/app/images/"
+    ],
+    "icons": {
+        "tray": {
+            "original": "deltachat.png",
+            "theme": "deltachat-tray"
+        }
+    }
+}

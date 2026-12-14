@@ -1,0 +1,25 @@
+{
+    "name": "Remember The Milk",
+    "app_path": [
+        "/opt/RememberTheMilk/",
+        "/opt/rememberthemilk/"
+    ],
+    "icons_path": [
+        "/opt/RememberTheMilk/resources/app.asar.unpacked/resources/",
+        "/opt/rememberthemilk/resources/app.asar.unpacked/resources/"
+    ],
+    "icons": {
+        "tray": {
+            "original": "moo.png",
+            "theme": "rememberthemilk-tray"
+        },
+        "tray-unseen": {
+            "original": "moo-unseen-notification.png",
+            "theme": "rememberthemilk-unseen-notification"
+        },
+        "tray-notification": {
+            "original": "moo-notification.png",
+            "theme": "rememberthemilk-notification"
+        }
+    }
+}

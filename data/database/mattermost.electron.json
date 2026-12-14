@@ -1,0 +1,65 @@
+{
+    "name": "Mattermost",
+    "app_path": [
+        "/opt/Mattermost/",
+        "/usr/lib/mattermost/",
+        "/var/lib/flatpak/app/com.mattermost.Desktop/"
+    ],
+    "icons_path": [
+        "/opt/Mattermost/resources/",
+        "/usr/lib/mattermost/resources/",
+        "/var/lib/flatpak/app/com.mattermost.Desktop/current/active/files/main/resources/"
+    ],
+    "binary": "app.asar",
+    "script": "electron",
+    "icons": {
+        "tray-light": {
+            "original": "assets/linux/top_bar_light_16.png",
+            "theme": "mattermost-tray"
+        },
+        "tray-light-unread": {
+            "original": "assets/linux/top_bar_light_unread_16.png",
+            "theme": "mattermost-unread"
+        },
+        "tray-light-mention": {
+            "original": "assets/linux/top_bar_light_mention_16.png",
+            "theme": "mattermost-mention"
+        },
+        "tray-light@2x": {
+            "original": "assets/linux/top_bar_light_16@2x.png",
+            "theme": "mattermost-tray"
+        },
+        "tray-light@2x-unread": {
+            "original": "assets/linux/top_bar_light_unread_16@2x.png",
+            "theme": "mattermost-unread"
+        },
+        "tray-light@2x-mention": {
+            "original": "assets/linux/top_bar_light_mention_16@2x.png",
+            "theme": "mattermost-mention"
+        },
+        "tray-dark": {
+            "original": "assets/linux/top_bar_dark_16.png",
+            "theme": "mattermost-tray"
+        },
+        "tray-dark-unread": {
+            "original": "assets/linux/top_bar_dark_unread_16.png",
+            "theme": "mattermost-unread"
+        },
+        "tray-dark-mention": {
+            "original": "assets/linux/top_bar_dark_mention_16.png",
+            "theme": "mattermost-mention"
+        },
+        "tray-dark@2x": {
+            "original": "assets/linux/top_bar_dark_16@2x.png",
+            "theme": "mattermost-tray"
+        },
+        "tray-dark@2x-unread": {
+            "original": "assets/linux/top_bar_dark_unread_16@2x.png",
+            "theme": "mattermost-unread"
+        },
+        "tray-dark@2x-mention": {
+            "original": "assets/linux/top_bar_dark_mention_16@2x.png",
+            "theme": "mattermost-mention"
+        }
+    }
+}
