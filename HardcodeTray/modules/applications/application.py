@@ -23,12 +23,12 @@ from os import path, remove
 from shutil import rmtree
 from time import time
 
-from HardcodeTray.const import BACKUP_FOLDER
+from HardcodeTray.const import BACKUP_FOLDER, USERHOME
 from HardcodeTray.decorators import install_wrapper, revert_wrapper, symlinks_installer
 from HardcodeTray.enum import Action
 from HardcodeTray.modules.backup import Backup
 from HardcodeTray.modules.log import Logger
-from HardcodeTray.utils import symlink_file
+from HardcodeTray.utils import is_inside, symlink_file
 
 
 class Application:
@@ -54,6 +54,15 @@ class Application:
             return getattr(self, name)
         Logger.warning("Couldn't find attribute {}".format(name))
         return None
+
+    @property
+    def needs_root(self):
+        """Return whether files outside the user's home are modified."""
+        paths = list(self.icons_path)
+        # app_path is only written to when the application has symlinks
+        if self.has_symlinks():
+            paths += list(self.app_path)
+        return not all(is_inside(str(path_), USERHOME) for path_ in paths)
 
     def has_symlinks(self):
         """Return a boolean value if either the application have symlinks."""

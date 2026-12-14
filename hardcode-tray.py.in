@@ -24,7 +24,6 @@ from argparse import ArgumentParser
 from gettext import bindtextdomain, textdomain, gettext as _
 from locale import bindtextdomain as locale_bindtextdomain
 from locale import textdomain as locale_textdomain
-from os import geteuid
 from sys import path as sys_path
 
 from gi import require_version
@@ -40,11 +39,6 @@ sys_path.insert(0, "@PYTHON_DIR@")
 from HardcodeTray.app import App
 from HardcodeTray.const import DESKTOP_ENV, ICONS_SIZE, THEMES_LIST
 from HardcodeTray.enum import Action, ConversionTools
-
-def check_root():
-    if geteuid() != 0:
-        print(_("\nYou need to have root privileges to modify system files."))
-        exit(_("Please try again, this time using 'sudo'. Exiting."))
 
 parser = ArgumentParser(prog="@PACKAGE@")
 parser.add_argument("--apply", "-a", action='store_true',
@@ -113,10 +107,8 @@ else:
 
     action = App.get("action")
     if action == Action.APPLY:
-        check_root()
         print(_("Applying now.."))
     elif action == Action.REVERT:
-        check_root()
         print(_("Reverting now.."))
     elif action == Action.CLEAR_CACHE:
         print(_("Clearing cache..."))

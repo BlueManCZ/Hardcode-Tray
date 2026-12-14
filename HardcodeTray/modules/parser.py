@@ -25,7 +25,7 @@ from HardcodeTray.enum import ApplicationType
 from HardcodeTray.modules.icon import Icon
 from HardcodeTray.modules.log import Logger
 from HardcodeTray.modules.path import Path
-from HardcodeTray.utils import create_dir, get_iterated_icons
+from HardcodeTray.utils import get_iterated_icons
 
 
 class Parser:
@@ -97,8 +97,7 @@ class Parser:
 
         found = self.icons and self.app_path
         if self.force_create_folder and found:
-            for icon_path in self.icons_path:
-                create_dir(str(icon_path))
+            # The folders are created once the icons get installed
             self.dont_install = False
         else:
             self.dont_install = not (found and self.icons_path)

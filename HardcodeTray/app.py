@@ -20,7 +20,7 @@ along with Hardcode-Tray. If not, see <http://www.gnu.org/licenses/>.
 """
 from gettext import gettext as _
 from glob import glob
-from os import path
+from os import geteuid, path
 
 from HardcodeTray.const import BACKUP_FOLDER, DB_FOLDER
 from HardcodeTray.enum import Action
@@ -107,30 +107,46 @@ class App:
         return supported_apps
 
     @staticmethod
+    def check_privileges(action, apps):
+        """Exit if an application needs root privileges we don't have."""
+        if action not in (Action.APPLY, Action.REVERT) or geteuid() == 0:
+            return
+        apps_names = sorted({app.name for app in apps if app.needs_root})
+        if apps_names:
+            print(_("You need to have root privileges to modify "
+                    "the files of: {}").format(", ".join(apps_names)))
+            exit(_("Please try again, this time using 'sudo'. Exiting."))
+
+    @staticmethod
     def execute():
         """Fix Hardcoded Tray icons."""
         action = App.get("action")
         apps = App.get_supported_apps()
+        App.check_privileges(action, apps)
         done = []
         total_time = 0
         counter = 0
         total_counter = len(apps)
-        for app in apps:
-            app_name = app.name
-            delta = app.do_action(action)
-            total_time += delta
+        try:
+            for app in apps:
+                app_name = app.name
+                delta = app.do_action(action)
+                total_time += delta
 
-            if app.success:
-                counter += 1
-                if app_name not in done:
-                    progress(counter, total_counter, delta, app_name)
-                    done.append(app_name)
-            else:
-                total_counter -= 1
+                if app.success:
+                    counter += 1
+                    if app_name not in done:
+                        progress(counter, total_counter, delta, app_name)
+                        done.append(app_name)
+                else:
+                    total_counter -= 1
+        finally:
+            # Don't leave files owned by root in the user's directories
+            set_user_permissions(BACKUP_FOLDER)
+            set_user_permissions(Logger.PATH)
 
         if apps:
             print(_("Took {:.2f}s to finish the tasks").format(total_time))
-            set_user_permissions(BACKUP_FOLDER)
         elif action == Action.APPLY:
             print(_("No apps to fix!"))
         elif action == Action.CLEAR_CACHE:

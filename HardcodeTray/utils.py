@@ -20,7 +20,7 @@ along with Hardcode-Tray. If not, see <http://www.gnu.org/licenses/>.
 """
 from functools import reduce
 from gettext import gettext as _
-from os import makedirs, listdir, path, remove, symlink
+from os import geteuid, makedirs, listdir, path, remove, symlink
 from re import findall, match, sub
 from shutil import copyfile
 from subprocess import PIPE, Popen, call
@@ -299,6 +299,15 @@ def get_exact_folder(key, directory, condition):
 
     return directory
 
+
+def is_inside(target, directory):
+    """Return whether target is located inside directory."""
+    target = path.realpath(target)
+    directory = path.realpath(directory)
+    return path.commonpath([target, directory]) == directory
+
+
 def set_user_permissions(target):
-    """Set permissions to user instead of root."""
-    execute(["chown", "-R", "%s:%s" % (USERNAME, USERNAME), target])
+    """Give a file or folder created as root back to the user."""
+    if geteuid() == 0 and path.exists(target):
+        execute(["chown", "-R", USERNAME + ":", target])

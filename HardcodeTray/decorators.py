@@ -20,7 +20,7 @@ along with Hardcode-Tray. If not, see <http://www.gnu.org/licenses/>.
 """
 from os import path
 
-from HardcodeTray.utils import symlink_file
+from HardcodeTray.utils import create_dir, symlink_file
 
 
 def symlinks_installer(func):
@@ -51,6 +51,10 @@ def install_wrapper(func):
         Create backup file and apply the modifications.
         """
         from HardcodeTray.app import App
+        if app.force_create_folder:
+            for icon_path in app.icons_path:
+                create_dir(str(icon_path))
+
         if not app.backup_ignore and not App.get("backup_ignore"):
             app.backup.create_backup_dir()
 
